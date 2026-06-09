@@ -1,0 +1,118 @@
+# ███████╗██╗  ██╗██╗  ██╗██╗  ██╗██████╗
+# ██╔════╝╚██╗██╔╝██║  ██║██║ ██╔╝██╔══██╗
+# ███████╗ ╚███╔╝ ███████║█████╔╝ ██║  ██║
+# ╚════██║ ██╔██╗ ██╔══██║██╔═██╗ ██║  ██║
+# ███████║██╔╝ ██╗██║  ██║██║  ██╗██████╔╝
+# ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝
+
+# ── Apps ──────────────────────────────────────────────────────────────────────
+# Terminal
+super + Return
+    kitty
+
+# Rofi launcher
+super + d
+    rofi -show drun -theme ~/.config/rofi/launcher.rasi
+
+# Rofi window switcher
+super + Tab
+    rofi -show window -theme ~/.config/rofi/launcher.rasi
+
+# Rofi power menu
+super + shift + e
+    ~/.config/rofi/powermenu.sh
+
+# File manager
+super + e
+    thunar
+
+# Browser
+super + b
+    firefox
+
+# Screenshot (full)
+Print
+    scrot ~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png
+
+# Screenshot (select area)
+super + Print
+    scrot -s ~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png
+
+# ── Volume ────────────────────────────────────────────────────────────────────
+XF86AudioRaiseVolume
+    pactl set-sink-volume @DEFAULT_SINK@ +5%
+XF86AudioLowerVolume
+    pactl set-sink-volume @DEFAULT_SINK@ -5%
+XF86AudioMute
+    pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# ── Brightness ────────────────────────────────────────────────────────────────
+XF86MonBrightnessUp
+    brightnessctl set +10%
+XF86MonBrightnessDown
+    brightnessctl set 10%-
+
+# ── BSPWM ─────────────────────────────────────────────────────────────────────
+# Quit / restart bspwm
+super + shift + q
+    bspc quit
+super + shift + r
+    bspc wm -r
+
+# Close / kill window
+super + {_,shift + }w
+    bspc node -{c,k}
+
+# Toggle floating / fullscreen / monocle
+super + f
+    bspc node -t fullscreen
+super + shift + f
+    bspc node -t ~floating
+super + m
+    bspc desktop -l next
+
+# ── Focus / Swap ──────────────────────────────────────────────────────────────
+# Focus with hjkl (vim-style)
+super + {h,j,k,l}
+    bspc node -f {west,south,north,east}
+
+# Swap with hjkl
+super + shift + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+
+# Focus previous / next window
+super + {_,shift + }c
+    bspc node -f {next,prev}.local.!hidden.window
+
+# Focus previous / next desktop
+super + bracket{left,right}
+    bspc desktop -f {prev,next}.local
+
+# ── Desktops ──────────────────────────────────────────────────────────────────
+# Switch to desktop 1-10 (0 = 10)
+super + {1-9,0}
+    bspc desktop -f '^{1-9,10}'
+
+# Move window to desktop 1-10
+super + shift + {1-9,0}
+    bspc node -d '^{1-9,10}'
+
+# ── Resize ────────────────────────────────────────────────────────────────────
+# Expand window
+super + alt + {h,j,k,l}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+# Shrink window
+super + alt + shift + {h,j,k,l}
+    bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+# Move floating window
+super + ctrl + {h,j,k,l}
+    bspc node -v {-20 0,0 20,0 -20,20 0}
+
+# ── Split preselect ───────────────────────────────────────────────────────────
+super + ctrl + {h,j,k,l}
+    bspc node -p {west,south,north,east}
+
+super + ctrl + space
+    bspc node -p cancel
